@@ -1,7 +1,6 @@
 import ast
 
 import zss
-
 from helpers.CacheHelper import CacheHelper
 from helpers.Normalizer import Normalizer
 from algorithms.AnalyzerInterface import AnalyzerInterface

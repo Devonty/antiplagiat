@@ -1,14 +1,12 @@
 from difflib import SequenceMatcher
 from algorithms.AnalyzerInterface import AnalyzerInterface
-import re
-
 from helpers.Normalizer import Normalizer
 
 
 class TextAnalyzer(AnalyzerInterface):
     """
     Простейший анализатор: текстовое сравнение исходников
-    Используем SequenceMatcher (похож на Левенштейна, но быстрее).
+    Используем SequenceMatcher (наибольшая общая подстрока).
     """
 
     def analyze(self, filepath1: str, filepath2: str) -> float:
