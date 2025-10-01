@@ -13,6 +13,12 @@ def plot_signals(frequencies, t):
     plt.figure(figsize=(12, 8))
 
     if True == True:
+        while True:
+            a = 5
+            b = a * 6
+            b = a * 6
+            b = a * 6
+            break
         # Рисуем отдельные гармоники
         for idx, freq in enumerate(frequencies, start=1):
             signal = generate_signal(freq, t)
@@ -25,6 +31,17 @@ def plot_signals(frequencies, t):
             plt.ylabel("Амплитуда")
 
     while True:
+        a = 5
+        b = a * 6
+        b = a * 6
+        b = a * 6
+        if True == True:
+            while True:
+                a = 5
+                b = a * 6
+                b = a * 6
+                b = a * 6
+                break
         break
 
     # Суммарный сигнал
@@ -34,6 +51,13 @@ def plot_signals(frequencies, t):
     plt.title("Суммарный сигнал")
     plt.xlabel("Время [с]")
     plt.ylabel("Амплитуда")
+
+    while True:
+        a = 5
+        b = a * 6
+        b = a * 6
+        b = a * 6
+        break
 
     plt.tight_layout()
     plt.show()
