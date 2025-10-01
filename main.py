@@ -7,9 +7,9 @@ from PyQt5.QtWidgets import (
     QPushButton, QListWidget, QFileDialog, QTableWidget,
     QTableWidgetItem, QMessageBox
 )
+from algorithms.ASTAnalyzer import ASTAnalyzer
 from algorithms.TextAnalyzer import TextAnalyzer
 from algorithms.TokenAnalyzer import TokenAnalyzer
-from helpers.Normalizer import Normalizer
 
 
 class PlagiarismApp(QWidget):
@@ -20,7 +20,14 @@ class PlagiarismApp(QWidget):
 
         # --- Список файлов ---
         self.file_list = QListWidget()
-
+        files = [
+            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_original.py",
+            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_no_comment.py",
+            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_with_ranames.py",
+            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_extract_functions.py",
+            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_useless_constructions.py",
+        ]
+        self.file_list.addItems(files)
         # --- Кнопки ---
         self.btn_add = QPushButton("Добавить файл")
         self.btn_remove = QPushButton("Удалить файл")
@@ -30,6 +37,7 @@ class PlagiarismApp(QWidget):
         self.algorithms = [
             TextAnalyzer(),
             TokenAnalyzer(),
+            ASTAnalyzer(),
         ]
 
         # --- Таблица результатов ---
@@ -53,8 +61,6 @@ class PlagiarismApp(QWidget):
         self.btn_add.clicked.connect(self.add_file)
         self.btn_remove.clicked.connect(self.remove_file)
         self.btn_run.clicked.connect(self.run_analysis)
-
-
 
     def add_file(self):
         files, _ = QFileDialog.getOpenFileNames(
@@ -85,7 +91,7 @@ class PlagiarismApp(QWidget):
 
         # запускаем алгоритмы для каждой пары файлов
         for i in range(len(files)):
-            for j in range(len(files)):
+            for j in range(i + 1, len(files)):
                 f1, f2 = files[i], files[j]
                 results = []
 
@@ -115,7 +121,6 @@ class PlagiarismApp(QWidget):
                 self.table.setItem(row, len(results) + 2, QTableWidgetItem(f"{avg:.2f}"))
                 self.table.setItem(row, len(results) + 3, QTableWidgetItem(f"{med:.2f}"))
 
-        clearRuntime()
 
 def clearRuntime():
     runtime_dir = 'runtime'
@@ -124,6 +129,7 @@ def clearRuntime():
         shutil.rmtree(runtime_dir)  # удаляем папку со всем содержимым
 
     os.makedirs(runtime_dir, exist_ok=True)  # создаём пустую папку заново
+
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
