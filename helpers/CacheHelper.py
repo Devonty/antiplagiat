@@ -24,4 +24,5 @@ class CacheHelper:
 
     def _get_cache_path(self, filepath: str, prefix: str):
         filename = os.path.basename(filepath)
-        return os.path.join(self.cache_folder, f'{prefix}_{filename}.pkl')
+        hash_code = hash(filename)
+        return os.path.join(self.cache_folder, f'{prefix}_{hash_code}_{filename}.pkl')

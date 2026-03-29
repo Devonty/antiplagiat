@@ -1,3 +1,4 @@
+import csv
 import os
 import shutil
 import sys
@@ -20,13 +21,23 @@ class PlagiarismApp(QWidget):
 
         # --- Список файлов ---
         self.file_list = QListWidget()
-        files = [
-            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_original.py",
-            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_no_comment.py",
-            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_with_ranames.py",
-            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_extract_functions.py",
-            "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_useless_constructions.py",
-        ]
+        # files = [
+        #     "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_original.py",
+        #     "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_no_comment.py",
+        #     "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_with_ranames.py",
+        #     "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_extract_functions.py",
+        #     "C:/Users/smurf/PycharmProjects/antiplagiat/codes/harmonic_useless_constructions.py",
+        # ]
+
+        files = []
+
+        # Читаем строки и проверяем существование файла
+        with open("py_files.txt", "r", encoding="utf-8") as f:
+            for line in f:
+                path = line.strip()  # убираем переносы строк
+                if os.path.isfile(path):
+                    files.append(path)
+
         self.file_list.addItems(files)
         # --- Кнопки ---
         self.btn_add = QPushButton("Добавить файл")
@@ -90,8 +101,8 @@ class PlagiarismApp(QWidget):
         self.table.setHorizontalHeaderLabels(headers)
 
         # запускаем алгоритмы для каждой пары файлов
-        for i in range(len(files)):
-            for j in range(i + 1, len(files)):
+        for i in range(min(len(files), 15)):
+            for j in range(i + 1, min(len(files), 15)):
                 f1, f2 = files[i], files[j]
                 results = []
 
@@ -110,8 +121,8 @@ class PlagiarismApp(QWidget):
                 self.table.insertRow(row)
 
                 # файл1 и файл2
-                self.table.setItem(row, 0, QTableWidgetItem(os.path.basename(f1)))
-                self.table.setItem(row, 1, QTableWidgetItem(os.path.basename(f2)))
+                self.table.setItem(row, 0, QTableWidgetItem(f"{f1}"))
+                self.table.setItem(row, 1, QTableWidgetItem(f"{f2}"))
 
                 # результаты алгоритмов
                 for col, score in enumerate(results, start=2):
@@ -121,6 +132,18 @@ class PlagiarismApp(QWidget):
                 self.table.setItem(row, len(results) + 2, QTableWidgetItem(f"{avg:.2f}"))
                 self.table.setItem(row, len(results) + 3, QTableWidgetItem(f"{med:.2f}"))
 
+        # отдельное сохранение после основного цикла
+        csv_file = "result.csv"
+        with open(csv_file, "w", newline="", encoding="utf-8") as csvf:
+            writer = csv.writer(csvf)
+            writer.writerow(headers)
+
+            for row in range(self.table.rowCount()):
+                row_data = []
+                for col in range(self.table.columnCount()):
+                    item = self.table.item(row, col)
+                    row_data.append(item.text() if item else "")
+                writer.writerow(row_data)
 
 def clearRuntime():
     runtime_dir = 'runtime'
